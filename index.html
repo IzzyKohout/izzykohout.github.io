@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isabelle Kohout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-deep:  #3B1F62;
+      --purple-mid:   #8B6BB5;
+      --purple-light: #EDE5F8;
+      --blue-accent:  #4F7DAA;
+      --blue-light:   #D5E5F2;
+      --terracotta:   #C07050;
+      --bg:           #EFE6D5;
+      --bg-card:      #E4D9C5;
+      --text:         #1A1410;
+      --text-mid:     #2E2518;
+      --text-muted:   #524537;
+      --text-faint:   #948070;
+      --border:       rgba(26,20,16,0.10);
+      --border-light: rgba(26,20,16,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    header {
+      position: sticky; top: 0;
+      background: rgba(239,230,213,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 940px; margin: 0 auto;
+      padding: 0 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 60px;
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px; font-weight: 500; font-style: italic;
+      color: var(--purple-deep); text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 12px; color: var(--text-faint); text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--purple-mid); }
+
+    /* MAIN */
+    main { max-width: 940px; margin: 0 auto; padding: 0 3rem; }
+
+    /* HERO */
+    .hero {
+      padding: 6rem 0 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 54px; font-weight: 400;
+      color: var(--purple-deep);
+      line-height: 1.0; letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-rule {
+      width: 48px; height: 2px;
+      background: var(--terracotta);
+      margin-bottom: 1.75rem;
+      border: none;
+    }
+
+    .hero-byline {
+      font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 2.5rem; font-weight: 400;
+    }
+
+    .hero-bio {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px; line-height: 1.9;
+      color: var(--text-mid); max-width: 580px;
+      font-weight: 400;
+    }
+
+    .hero-italics {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic; font-size: 19px; font-weight: 500; line-height: 1.4;
+      color: var(--text); max-width: 560px;
+      margin-top: 1.75rem; margin-bottom: 2.75rem;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+    .tag {
+      font-size: 11px; padding: 4px 14px;
+      background: var(--blue-light); color: var(--blue-accent);
+      border-radius: 99px; letter-spacing: 0.01em;
+    }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 1.75rem;
+      align-items: center; margin-bottom: 2.25rem;
+    }
+    .hero-meta a, .hero-meta span {
+      font-size: 12px; color: var(--text-faint); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .hero-meta a:hover { color: var(--purple-mid); }
+
+    .cv-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-family: 'DM Sans', system-ui, sans-serif;
+      letter-spacing: 0.05em;
+      color: var(--purple-mid); background: transparent;
+      border: 1px solid var(--purple-mid);
+      padding: 10px 22px; border-radius: 2px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .cv-btn:hover { background: var(--purple-mid); color: #fff; }
+
+    /* SECTIONS */
+    section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 2.5rem; font-weight: 500;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+
+    /* ROWS */
+    .row {
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 2rem; padding: 1.75rem 0;
+    }
+    .rows-wrapper > .row:first-child { padding-top: 0; }
+
+    .row-label {
+      font-size: 11px; color: var(--text-faint);
+      line-height: 1.7; padding-top: 3px;
+    }
+    .row-label a {
+      color: var(--text-muted); text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .row-label a:hover { color: var(--purple-mid); border-bottom-color: var(--purple-light); }
+
+    .row-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px; font-weight: 500; font-style: italic;
+      color: var(--text); margin-bottom: 0.5rem; line-height: 1.3;
+    }
+    .row-body { font-family: 'Lora', Georgia, serif; font-size: 14px; line-height: 1.85; color: var(--text-muted); font-weight: 400; }
+
+    /* PUBLICATIONS */
+    .pub-row { padding: 1.1rem 0; }
+    .pub-row:first-child { padding-top: 0; }
+
+    .pub-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.4rem; }
+    .badge { font-size: 10px; background: var(--bg-card); color: var(--text-faint); padding: 3px 9px; border-radius: 2px; white-space: nowrap; letter-spacing: 0.04em; }
+    .badge-tbc { font-size: 10px; background: var(--bg-card); color: var(--text-faint); padding: 3px 9px; border-radius: 2px; white-space: nowrap; border: 1px solid var(--border); }
+
+    .pub-text { font-family: 'Lora', Georgia, serif; font-size: 14px; color: var(--text-muted); line-height: 1.8; font-weight: 400; }
+    .pub-text strong { color: var(--text); font-weight: 500; }
+
+    /* WRITING */
+    .writing-row { padding: 1.75rem 0; }
+    .writing-row:first-child { padding-top: 0; }
+    .writing-source { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.5rem; }
+    .writing-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px; font-weight: 500; font-style: italic;
+      color: var(--text); text-decoration: none; display: block;
+      margin-bottom: 0.45rem; line-height: 1.3; transition: color 0.2s;
+    }
+    .writing-title:hover { color: var(--purple-mid); }
+    .writing-title .arrow { font-style: normal; font-size: 13px; color: var(--text-faint); margin-left: 4px; font-family: 'DM Sans', sans-serif; }
+    .writing-desc { font-family: 'Lora', Georgia, serif; font-size: 14px; color: var(--text-muted); line-height: 1.8; font-weight: 400; }
+
+    /* CONTACT */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+    .contact-link {
+      font-size: 13px; color: var(--text-muted); text-decoration: none;
+      display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--purple-mid); }
+
+    .icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+    footer {
+      max-width: 940px; margin: 0 auto; padding: 2.5rem 3rem;
+      font-size: 11px; color: var(--text-faint);
+      border-top: 1px solid var(--border-light);
+      letter-spacing: 0.05em;
+    }
+  
+    /* ── MOBILE ── */
+    @media (max-width: 680px) {
+
+      nav {
+        padding: 0 1.25rem;
+      }
+
+      .nav-links {
+        gap: 1.25rem;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
+
+      main {
+        padding: 0 1.25rem;
+      }
+
+      .hero {
+        padding: 3rem 0 2.5rem;
+      }
+
+      h1 {
+        font-size: 38px;
+        margin-bottom: 0.4rem;
+      }
+
+      .hero-rule {
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-byline {
+        margin-bottom: 1.75rem;
+        font-size: 10px;
+      }
+
+      .hero-bio {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .hero-italics {
+        font-size: 16px;
+      }
+
+      .cv-btn {
+        padding: 9px 16px;
+      }
+
+      section {
+        padding: 2.75rem 0;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.25rem 0;
+      }
+
+      .row-label {
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .row-title {
+        font-size: 16px;
+      }
+
+      .hero-meta {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .section-label {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 32px; }
+      .nav-links { gap: 0.75rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="nav-name">Isabelle Kohout</a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#publications">Publications</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero" id="home">
+    <h1>Isabelle Kohout</h1>
+    <hr class="hero-rule">
+    <p class="hero-byline">Product builder&nbsp;&nbsp;·&nbsp;&nbsp;Researcher&nbsp;&nbsp;·&nbsp;&nbsp;Writer</p>
+
+    <p class="hero-bio">AI is changing how people think, what they believe, and how societies are organised. I've spent my career working on this shift. I spent five years at <strong>Atlassian</strong>, where I co-led the AI trust and safety function, and built and scaled products used by over half a million people. Now I am at <strong>Cambridge University</strong> researching how AI shapes beliefs and values, with implications for institutional resilience and democratic societies. I also write about these topics for people outside the industry.</p>
+
+    <p style="font-size:13px;color:var(--text-faint);letter-spacing:0.04em;margin-top:1.75rem;margin-bottom:0.4rem;">I'm interested in questions like:</p>
+    <p class="hero-italics" style="margin-top:0;">What does AI mean for society, democracy, and how we make sense of the world and our humanity? Are we building it in a way that takes that seriously?</p>
+
+    <div class="hero-meta">
+      <span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Cambridge, UK
+      </span>
+      <a href="https://linkedin.com/in/isabellekohout" target="_blank">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        isabellekohout
+      </a>
+      <a href="https://scholar.google.co.uk/citations?user=iGxqJdgAAAAJ&hl=en" target="_blank">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        Google Scholar
+      </a>
+    </div>
+
+    <a href="cv.pdf" class="cv-btn" download>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download CV
+    </a>
+  </div>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <p class="section-label">Research</p>
+    <div class="rows-wrapper">
+
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">Ongoing</strong><br>MPhil Dissertation<br><a href="https://www.chia.cam.ac.uk/" target="_blank">CHIA, Cambridge ↗</a></div>
+        <div>
+          <p class="row-title">Social Transmission of AI-Influenced Beliefs: Chatbot-Induced Trust Shifts and their Interpersonal Spread</p>
+          <p class="row-body">An experiment testing whether AI-induced shifts in institutional trust transmit through human conversation to third parties, with implications for understanding how AI erodes public trust at scale. Supervisors: Dr. Ariel Goldstein & Dr. Umang Bhatt.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">Ongoing</strong><br>Visiting Researcher<br><a href="https://hive.chia.cam.ac.uk/" target="_blank">HIVE CAI Lab ↗</a>, Cambridge</div>
+        <div>
+          <p class="row-body">Researching how aligning an AI's expressed values and cultural framing to those of the user affects persuasive influence and perceived rapport, particularly in high-stakes contexts like financial advice.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">Ongoing</strong><br>Research Assistant<br><a href="https://pluralistic-ai.github.io/lab/" target="_blank">Pluralistic AI Lab ↗</a></div>
+        <div>
+          <p class="row-body">Working on the argument that monolithic AI interfaces homogenise discourse and undermine epistemic diversity, and that systems designed to reflect a plurality of values would better serve democratic societies. Includes a working paper and planned empirical user studies.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">2021</strong><br>Engineering Honours Thesis<br>University of Sydney & <strong>Gradient Institute</strong></div>
+        <div>
+          <p class="row-title">Long-Term Fairness Analysis of Automated Hiring, Using Agent-Based Modelling and Reinforcement Learning</p>
+          <p class="row-body">Synthesised literature from philosophy, governance, law, and computer science to evaluate competing definitions of algorithmic fairness. Designed and built an agent-based simulation modelling the systemic impact of institutional compliance strategies on hiring outcomes across time, and applied reinforcement learning to derive policies with superior fairness-accuracy tradeoffs. Supervised by Dr. Tiberio Caetano and Dr. Fabio Ramos. Grade: 92% (High Distinction). Awarded most outstanding Mechatronics thesis seminar in cohort.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Industry experience</p>
+    <div class="rows-wrapper">
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">2020 – 2025</strong><br>Atlassian</div>
+        <div>
+          <p class="row-title">Senior Product Manager, Responsible AI/ML</p>
+          <p class="row-body">Co-led Atlassian's AI trust and safety function, and built and scaled AI products used by over half a million people. Developed responsible AI frameworks adopted across the global engineering workforce, and co-authored a public white paper on responsible technology with the Human-Technology Institute.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">2019 – 2020</strong><br>Project Everest Ventures</div>
+        <div>
+          <p class="row-title">Team Leader, Agricultural Technology</p>
+          <p class="row-body">Led a team of 16 evaluating ML-powered genomic testing for subsistence farmers in Malawi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <p class="section-label">Publications</p>
+
+    <div class="pub-row">
+      <div class="pub-badges"><span class="badge">Working paper</span></div>
+      <p class="pub-text">Ghosh, Kashif, <strong>Kohout</strong>, Qi. <em>Beyond the Monolithic Interface: A Research Agenda for Plural Conversational AI.</em></p>
+    </div>
+
+    <div class="pub-row">
+      <div class="pub-badges"><span class="badge">In prep.</span></div>
+      <p class="pub-text"><strong>Kohout</strong>, Bhatt, Goldstein. <em>Social Transmission of AI-Influenced Beliefs: Chatbot-Induced Trust Shifts and their Interpersonal Spread.</em></p>
+    </div>
+
+    <div class="pub-row">
+      <div class="pub-badges"><span class="badge">IEEE MSR 2023</span></div>
+      <p class="pub-text">Pasuksmit, Jiang, Thornton, Friedman, <strong>Kohout</strong> et al. <em>Improving Agile Planning for Reliable Software Delivery.</em> DOI: 10.1109/MSR59073.2023.00017</p>
+    </div>
+
+    <div class="pub-row">
+      <div class="pub-badges"><span class="badge">White paper</span></div>
+      <p class="pub-text">Atlassian & Human-Technology Institute. <a href="https://www.atlassian.com/blog/strategy/responsible-tech-guide" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;"><em>No BS Guide to Responsible Tech Reviews.</em></a> Atlassian & Human-Technology Institute, 2024.</p>
+    </div>
+
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <p class="section-label">Writing</p>
+
+    <div class="writing-row">
+      <p class="writing-source">Substack</p>
+      <a href="https://notesfromtheloop.substack.com/" class="writing-title" target="_blank">
+        Notes from the Loop <span class="arrow">↗</span>
+      </a>
+      <p class="writing-desc">Most AI coverage is either hype or doom. Notes from the Loop is where I think out loud about what's actually going on. Written for people outside the industry.</p>
+    </div>
+
+    <div class="writing-row">
+      <p class="writing-source">Cheek Media</p>
+      <a href="https://cheekmedia.substack.com/p/musks-terrifying-nudification-tool" class="writing-title" target="_blank">
+        Musk's terrifying nudification tool reveals a dark pattern in the AI industry <span class="arrow">↗</span>
+      </a>
+      <p class="writing-desc">How the rollout of Grok's image generation feature exposes a deliberate pattern across the AI industry, and what it reveals about how harm is being normalised by design.</p>
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div class="rows-wrapper">
+
+      <div class="row">
+        <div class="row-label">Est. mid 2026</div>
+        <div>
+          <p class="row-title">MPhil in Human-Inspired AI, University of Cambridge</p>
+          <p class="row-body">First-of-its-kind degree equipping the next generation of AI researchers to develop human-compatible, globally beneficial AI systems.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-label"><strong style="color:var(--text-mid);font-weight:500;">2017 – 2021</strong></div>
+        <div>
+          <p class="row-title">BEng Honours (Mechatronics [Advanced]) & BSc Computer Science, University of Sydney</p>
+          <p class="row-body">First Class Honours · Dalyell Scholar (top 2%)</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-bottom:none;">
+    <p class="section-label">Elsewhere</p>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/isabellekohout" target="_blank" class="contact-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://scholar.google.co.uk/citations?user=iGxqJdgAAAAJ&hl=en" target="_blank" class="contact-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        Google Scholar
+      </a>
+      <a href="https://notesfromtheloop.substack.com/" target="_blank" class="contact-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="M8 4v6"/></svg>
+        Substack
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>
