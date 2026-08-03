@@ -16,7 +16,6 @@
       --purple-light: #EDE5F8;
       --blue-accent:  #4F7DAA;
       --blue-light:   #D5E5F2;
-      --terracotta:   #C07050;
       --bg:           #EFE6D5;
       --bg-card:      #E4D9C5;
       --text:         #1A1410;
@@ -43,7 +42,7 @@
       position: sticky; top: 0;
       background: rgba(239,230,213,0.95);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border);
       z-index: 100;
     }
 
@@ -67,7 +66,7 @@
       letter-spacing: 0.1em; text-transform: uppercase;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--purple-mid); }
+    .nav-links a:hover { color: var(--blue-accent); }
 
     /* MAIN */
     main { max-width: 940px; margin: 0 auto; padding: 0 3rem; }
@@ -96,7 +95,7 @@
 
     .hero-rule {
       width: 48px; height: 2px;
-      background: var(--terracotta);
+      background: var(--purple-mid);
       margin-bottom: 1.75rem;
       border: none;
     }
@@ -131,14 +130,6 @@
       font-weight: 400;
       margin-bottom: 1.5rem;
     }
-    .hero-italics strong { color: var(--purple-deep); font-weight: 500; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
-    .tag {
-      font-size: 11px; padding: 4px 14px;
-      background: var(--blue-light); color: var(--blue-accent);
-      border-radius: 99px; letter-spacing: 0.01em;
-    }
 
     .hero-meta {
       display: flex; flex-wrap: wrap; gap: 1.75rem;
@@ -149,18 +140,18 @@
       display: flex; align-items: center; gap: 6px;
       transition: color 0.2s;
     }
-    .hero-meta a:hover { color: var(--purple-mid); }
+    .hero-meta a:hover { color: var(--blue-accent); }
 
     .cv-btn {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 12px; font-family: 'DM Sans', system-ui, sans-serif;
       letter-spacing: 0.05em;
-      color: var(--purple-mid); background: transparent;
-      border: 1px solid var(--purple-mid);
+      color: var(--blue-accent); background: transparent;
+      border: 1px solid var(--blue-accent);
       padding: 10px 22px; border-radius: 2px;
       text-decoration: none; transition: all 0.2s;
     }
-    .cv-btn:hover { background: var(--purple-mid); color: #fff; }
+    .cv-btn:hover { background: var(--blue-accent); color: #fff; }
 
     /* SECTIONS */
     section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
@@ -190,7 +181,7 @@
       border-bottom: 1px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
-    .row-label a:hover { color: var(--purple-mid); border-bottom-color: var(--purple-light); }
+    .row-label a:hover { color: var(--blue-accent); border-bottom-color: var(--blue-light); }
 
     .row-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -220,7 +211,7 @@
       color: var(--text); text-decoration: none; display: block;
       margin-bottom: 0.45rem; line-height: 1.3; transition: color 0.2s;
     }
-    .writing-title:hover { color: var(--purple-mid); }
+    .writing-title:hover { color: var(--blue-accent); }
     .writing-title .arrow { font-style: normal; font-size: 13px; color: var(--text-faint); margin-left: 4px; font-family: 'DM Sans', sans-serif; }
     .writing-desc { font-family: 'Lora', Georgia, serif; font-size: 15px; color: var(--text-muted); line-height: 1.8; font-weight: 400; }
 
@@ -230,14 +221,14 @@
       font-size: 13px; color: var(--text-muted); text-decoration: none;
       display: flex; align-items: center; gap: 6px; transition: color 0.2s;
     }
-    .contact-link:hover { color: var(--purple-mid); }
+    .contact-link:hover { color: var(--blue-accent); }
 
     .icon { width: 14px; height: 14px; flex-shrink: 0; }
 
     footer {
       max-width: 940px; margin: 0 auto; padding: 2.5rem 3rem;
       font-size: 11px; color: var(--text-faint);
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border);
       letter-spacing: 0.05em;
     }
   
@@ -371,7 +362,7 @@
 
       <p class="hero-hook">AI is changing how people think, what they believe, and how societies are organised.</p>
 
-      <p class="hero-italics"><strong>I'm interested in questions like:</strong> what happens to human thinking and shared reality when AI mediates how we understand ourselves and the world? And are we building it in a way that takes these questions seriously?</p>
+      <p class="hero-italics">I'm interested in questions like: what happens to human thinking and shared reality when AI mediates how we understand ourselves and the world? And are we building it in a way that takes these questions seriously?</p>
 
       <p class="hero-bio">At <strong>Atlassian</strong>, I spent five years building AI products used by hundreds of thousands of people, and founded the company's AI safety function. I learnt firsthand how hard it is to prioritize safety in an industry built for speed. That's what led me to <strong>Cambridge</strong>, where I now research how AI influences beliefs, shapes moral judgment, and affects our capacity to think critically. I also write about this for people outside the industry.</p>
     </div>
